@@ -865,6 +865,11 @@
           Requires pre-coded focal sections checked by two human coders (or external audit), finalized source protocol and codebook, IRB/consent clearance, purposive recruitment (&gt;1 policy lead per focal area), pretested neutral scenarios, and advance accessible/plain-language materials.
         </p>
       </div>
+
+      <a href="https://miro.com/app/board/uXjVEHaYZUQ=/?share_link_id=954668191924" target="_blank" rel="noopener noreferrer" class="ia-btn-secondary py-3 px-4 text-sm inline-flex items-center justify-center gap-2 border border-[#B0B7C3]">
+        <span>View the Validation Logic Model on Miro <span class="sr-only">(opens in a new tab)</span></span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
     </div>
 
     <!-- Methods A-E + GAO Categorical Alignment Chart -->
@@ -910,13 +915,7 @@
               <button type="button" id="btn-tier2" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition">Tier 2 (Larger Horizon)</button>
             </div>
           </div>
-          <div id="tier-summary" aria-live="polite" class="text-sm text-[#1F2328] bg-[#EEF0F3] p-4 rounded-[10px] space-y-1.5">
-            <div><strong>U1 (Source Fidelity &amp; Task Usability):</strong> Source match/mismatch + independent mandate and actor tracing (reported separately).</div>
-            <div><strong>U2 (Process Accessibility):</strong> Supports used, barriers encountered &amp; changes needed before wider use.</div>
-            <div><strong>U3 (Immediate Effort &amp; Feasibility):</strong> Staff preparation, session &amp; recheck time required in Round 1.</div>
-            <div><strong>U4 (Co-Designer Influence):</strong> How lived and practice experience shaped usability criteria (adopted, deferred, declined).</div>
-            <div><strong>E2 (Bounded Authority &amp; Ownership):</strong> Assigned, under-authorized, duplicated, or sufficient roles in sampled functions.</div>
-          </div>
+          <div id="tier-summary" aria-live="polite" class="text-sm text-[#1F2328] bg-[#EEF0F3] p-4 rounded-[10px] space-y-3"></div>
         </div>
       </div>
 
@@ -1712,18 +1711,26 @@
   const btnTier1 = document.getElementById('btn-tier1');
   const btnTier2 = document.getElementById('btn-tier2');
   const tierSummary = document.getElementById('tier-summary');
+  const tierQuestions = {"t1": [["U1. Task-based usability", "How readily can policy leads navigate matched tasks to locate a specific statutory mandate, identify its responsible actors, and trace any linked conditions, procedural protections, state backing, or sanctions across official government sources?"], ["U2. Accessibility of the validation process", "(a) What supports and barriers shaped participating users' access to and participation in the validation process in this round? (b) What changes should be made and tested to advance universal design in subsequent use of the validation process, consistent with the Convention on the Rights of Persons with Disabilities definition used in this plan?"], ["U3. Immediate effort and process feasibility", "To what extent does the validation program document the immediate time and resource requirements for staff participation, and what barriers or supports affect feasibility in this first round?"], ["U4. Co-designer influence on usability criteria and the Ideal benchmark", "How do co-designers shape usability criteria and actively co-design the source-grounded Ideal benchmark from the outset of this validation round, so that it reflects lived and professional experience and can be refined through continued co-design?"], ["E2. Authority and ownership configurations (bounded secondary analysis)", "For sampled functions in the focal areas, what does the Intended–Ideal comparison and related task evidence show about (a) whether responsibility is assigned or unassigned, (b) whether assigned responsibility is matched with sufficient and clear authority, (c) where ownership is duplicated or mandates overlap, or authority is ambiguous or conflicting across actors or levels, and (d) where existing responsibility and authority are sufficient so that an additional owner is not warranted?"]], "t2": [["Project-level usability horizon", "To what extent can diverse users, including rights holders and the people who serve them, use the Pathways Map across its layers and settings to answer operational questions, clarify ambiguous authority, and identify where the mapped design does not account for people's experiences?"], ["Project-level accessibility", "To what extent can diverse users, including people with physical, cognitive, and sensory disabilities, access and use the Pathways Map to understand pathways across child-serving systems?"], ["Project-level long-term usability and administrative burden", "Across repeated cycles of map maintenance and use, to what extent can intended users keep the Pathways Map current and use it to navigate cross-system responsibilities and verify source changes without adding ongoing workload, and how does the time and resource burden compare with the usual workflow or a relevant alternative?"], ["Effectiveness overall", "To what extent does the Pathways Map project as a whole make cross-system design, authority, and coordination gaps visible? How do rights holders, families, and agencies interpret or use that information to inform later planning and decisions?"], ["E1. Power and ownership", "Across the Pathways Map project, what does mapping official authority and documented practice reveal about who holds formal authority and who undertakes cross-system coordination work, and what changes do rights holders and families consider important?"], ["E3. Co-design and governance", "Across the Pathways Map project, how do co-design and governance arrangements allow rights holders and other contributors to influence product definitions, criteria, interpretation, and repeated decisions over time?"], ["Evaluability overall", "What conditions would make the Pathways Map project as a whole evaluable across its work, including agreed and realistic goals, well-defined information needs, obtainable data, and intended users willing and able to use evaluation information (Wholey, 2015), while providing meaningful opportunities for rights holders and partners to shape definitions of success?"], ["V1. Culturally credible evidence and structural readiness", "How do rights holders, including Tribal Nations and families, and other interest holders define culturally credible evidence, structural readiness, and data sovereignty for the Pathways Map project as a whole, and what conditions are needed before outcome evaluation?"], ["V2. Rights-holder and co-designer participation", "Across the layers and project work, to what extent can rights holders and other co-designers influence evaluation criteria, interpretation, and project decisions, and how are their contributions represented in governance over time?"], ["Project-wide source and practice updating", "To what extent can the project maintain traceability of its representations as official government and best-practice sources are revised and new evidence of practice changes emerges, while preserving a clear distinction among Intended, Ideal, and Actual claims?"], ["Iterative participation", "What ongoing participation processes can the Pathways Map project sustain with relevant councils, organizations, and people with lived experience as the product and its evidence base develop, and under what conditions?"], ["Outcome-evaluation readiness", "What conditions, measures, and data would be needed to evaluate the outcomes of the Pathways Map project as a whole once a defined use case and mature product exist?"], ["Use of existing state data", "Under what conditions could existing, authorized state data about how children and families move through focal-area pathways inform the Pathways Map project and test its representations once an appropriate product and use case exist?"]]};
+  function renderTier(key) {
+    tierSummary.innerHTML = '';
+    tierQuestions[key].forEach(function(q) {
+      const row = document.createElement('div');
+      const label = document.createElement('strong');
+      label.textContent = q[0] + ':';
+      row.appendChild(label);
+      row.appendChild(document.createTextNode(' ' + q[1]));
+      tierSummary.appendChild(row);
+    });
+  }
+  renderTier('t1');
 
   btnTier1.addEventListener('click', function() {
     btnTier1.setAttribute('aria-pressed', 'true');
     btnTier2.setAttribute('aria-pressed', 'false');
     btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold bg-[#643889] text-white transition';
     btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition';
-    tierSummary.innerHTML =
-      '<div><strong>U1 (Source Fidelity &amp; Task Usability):</strong> Source match/mismatch + independent mandate and actor tracing (reported separately).</div>' +
-      '<div><strong>U2 (Process Accessibility):</strong> Supports used, barriers encountered &amp; changes needed before wider use.</div>' +
-      '<div><strong>U3 (Immediate Effort &amp; Feasibility):</strong> Staff preparation, session &amp; recheck time required in Round 1.</div>' +
-      '<div><strong>U4 (Co-Designer Influence):</strong> How lived and practice experience shaped usability criteria (adopted, deferred, declined).</div>' +
-      '<div><strong>E2 (Bounded Authority &amp; Ownership):</strong> Assigned, under-authorized, duplicated, or sufficient roles in sampled functions.</div>';
+    renderTier('t1');
   });
 
   btnTier2.addEventListener('click', function() {
@@ -1731,12 +1738,7 @@
     btnTier2.setAttribute('aria-pressed', 'true');
     btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold bg-[#4E2C6B] text-white transition';
     btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition';
-    tierSummary.innerHTML =
-      '<div><strong>Project-Level Usability &amp; Built-In Access:</strong> Independent use across diverse rights holders, practitioners, and disabilities over time.</div>' +
-      '<div><strong>Ongoing Source Updating &amp; Staff Burden:</strong> Multi-cycle sustainability and workload comparison as statutes change.</div>' +
-      '<div><strong>E1 &amp; E3 (Determinable Ownership &amp; Shared Governance):</strong> Using source-grounded information to challenge inequitable mandates and sustain co-design.</div>' +
-      '<div><strong>V1 &amp; V2 (Cultural Credibility &amp; Tribal Sovereignty):</strong> Nation-specific Indigenous data governance and culturally credible evidence.</div>' +
-      '<div><strong>Evaluability Overall (Method E):</strong> Agency data availability, privacy rules, and conditions required before outcome evaluation.</div>';
+    renderTier('t2');
   });
 
   /* GAO Design Matrix Categorical Chart (0 = Not Used, 1 = Bounded/Supporting, 2 = Primary) */
