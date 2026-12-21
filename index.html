@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="tailwind.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
   /* Inquisitive Access WCAG 2.1 AA Brand System */
@@ -156,7 +156,7 @@
     max-width: 600px;
     margin-left: auto;
     margin-right: auto;
-    height: 290px;
+    height: 340px;
     max-height: 360px;
   }
   @media (min-width: 768px) {
@@ -486,6 +486,7 @@
 
         <div id="kumu-frame-container" class="hidden rounded-[10px] overflow-hidden border border-[#C6CCD4] bg-[#EEF0F3]">
           <iframe id="kumu-iframe" src="" title="Pathways Map Build 2.0 Exploratory Prototype Interactive Canvas" class="w-full h-[420px] sm:h-[520px] border-0" loading="lazy"></iframe>
+          <p class="p-3 text-sm text-[#1F2328] bg-white border-t border-[#C6CCD4]">If the map does not appear, use &ldquo;Open the map in a new tab&rdquo; above. Some work and school networks block it.</p>
         </div>
       </div>
     </div>
@@ -517,6 +518,7 @@
             <div class="rounded-[10px] overflow-hidden border border-[#C6CCD4] bg-[#1F2328] aspect-video">
               <iframe id="youtube-iframe" src="https://www.youtube.com/embed/48_GHh1Xm08" title="Video 1: Pathways Mapping Project Overview" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
+            <p class="text-sm text-[#4B515A]">If the video does not appear, use the YouTube links below. Some work and school networks block it.</p>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-3 pt-1 text-sm">
@@ -1025,8 +1027,8 @@
         <div class="chart-container">
           <canvas id="gaoMatrixChart" role="img" aria-label="Horizontal grouped bar chart showing GAO Design Matrix categorical method roles (None, Supporting, or Primary) for Methods A, B, and D across Tier 1 questions U1, U2, U3, U4, and E2."></canvas>
         </div>
-        <details class="bg-[#EEF0F3] rounded-[10px] p-3 text-sm">
-          <summary class="font-bold text-[#643889] cursor-pointer">View Accessible GAO Design Matrix Table</summary>
+        <details id="gao-table-details" class="bg-[#EEF0F3] rounded-[10px] p-3 text-sm">
+          <summary class="font-bold text-[#643889] cursor-pointer min-h-[44px] flex items-center">View Accessible GAO Design Matrix Table</summary>
           <div class="overflow-x-auto mt-2">
             <table class="w-full text-left border-collapse text-sm sm:text-sm">
               <caption class="sr-only">GAO Design Matrix Method Roles for Tier 1 Questions</caption>
@@ -1164,7 +1166,8 @@
       </div>
     </div>
     <p class="text-sm text-[#4B515A] border-t border-[#D8DCE3] pt-3">
-      <strong>Working-Draft &amp; Positionality Notice:</strong> Non-final working draft hub. Katharine Alsop also serves as Children&rsquo;s Mental Health Innovation Consultant at the Minnesota Department of Children, Youth, and Families (DCYF) and completes graduate study at the University of Minnesota (Certificate in Disability Policy &amp; Services; Minor in Integrative Leadership). Affiliations are shared for transparency; this independent hub is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Approved AI tools supported drafting and organization as a documented executive-function accessibility accommodation; all analytical decisions and source checks are human-verified.
+      <strong>Working-Draft &amp; Positionality Notice:</strong> Non-final working draft hub. Katharine Alsop also serves as Children&rsquo;s Mental Health Innovation Consultant at the Minnesota Department of Children, Youth, and Families (DCYF) and completes graduate study at the University of Minnesota (Certificate in Disability Policy &amp; Services; Minor in Integrative Leadership). </p>
+    <p class="text-sm text-[#4B515A] pt-1">Affiliations are shared for transparency; this independent hub is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Approved AI tools supported drafting and organization as a documented executive-function accessibility accommodation; all analytical decisions and source checks are human-verified.
     </p>
   </div>
 </footer>
@@ -1555,6 +1558,12 @@
       }
     });
   });
+
+  /* On phones the table opens by default; the chart is cramped there */
+  (function() {
+    const d = document.getElementById('gao-table-details');
+    if (d && window.matchMedia('(max-width: 639px)').matches) d.open = true;
+  })();
 
   /* Display options toggle (phones only; always open on wider screens) */
   (function() {
