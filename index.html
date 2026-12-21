@@ -92,7 +92,7 @@
   .ia-eyebrow {
     font-family: var(--ia-font-heading);
     font-weight: 700;
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     line-height: 1.35;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -181,6 +181,20 @@
     color: var(--ia-white);
     border-color: var(--ia-purple);
   }
+  /* Tap targets: 44px minimum on every control */
+  .scale-btn, #toggle-spacing, #toggle-focus, #toggle-motion,
+  .audience-btn, .kumu-tab, .video-tab, .funding-tab, .method-tab,
+  .ask-filter-btn, .logic-pill, .phase-pill, .step-pill, .layer-card,
+  .prompt-copy, #btn-tier1, #btn-tier2, .nav-pill {
+    min-height: 44px;
+  }
+  .scale-btn, .ask-filter-btn, #btn-tier1, #btn-tier2, .nav-pill, .audience-btn,
+  .kumu-tab, .video-tab, .funding-tab, .method-tab, .logic-pill, .phase-pill, .step-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-scroll { scrollbar-width: thin; }
   .layer-card[aria-pressed="true"] {
     border-color: var(--ia-purple);
     border-width: 2px;
@@ -196,25 +210,26 @@
 
 <!-- Slim Top Display & Reading Preferences Bar -->
 <div class="bg-[#F3EFF7] border-b border-[#D8D0E2]" role="region" aria-label="Reading and display accessibility preferences">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1 sm:py-2 flex flex-wrap items-center justify-between gap-2 text-sm sm:text-sm">
     <div class="flex items-center gap-2 font-bold text-[#4E2C6B]">
       <span aria-hidden="true">&#9881;</span>
-      <span>Display &amp; Reading Preferences:</span>
+      <span class="hidden sm:inline">Display &amp; Reading Preferences:</span>
+      <button type="button" id="display-prefs-toggle" aria-expanded="false" aria-controls="display-prefs-controls" class="sm:hidden min-h-[44px] px-3 rounded-[8px] bg-white border border-[#C6CCD4] font-bold text-[#4E2C6B]">Display options</button>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
+    <div id="display-prefs-controls" class="hidden sm:flex flex-wrap items-center gap-2 w-full sm:w-auto">
       <div class="inline-flex items-center gap-1 bg-white border border-[#C6CCD4] rounded-[8px] p-0.5" role="group" aria-label="Text size">
-        <span class="px-2 text-xs font-bold text-[#4B515A]">Text:</span>
-        <button type="button" data-scale="1" aria-pressed="true" class="scale-btn px-2.5 py-1 rounded-[6px] text-xs font-bold bg-[#643889] text-white">100%</button>
-        <button type="button" data-scale="1.15" aria-pressed="false" class="scale-btn px-2.5 py-1 rounded-[6px] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]">115%</button>
-        <button type="button" data-scale="1.3" aria-pressed="false" class="scale-btn px-2.5 py-1 rounded-[6px] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]">130%</button>
+        <span class="px-2 text-sm font-bold text-[#4B515A]">Text:</span>
+        <button type="button" data-scale="1" aria-pressed="true" class="scale-btn px-2.5 py-1 rounded-[6px] text-sm font-bold bg-[#643889] text-white">100%</button>
+        <button type="button" data-scale="1.15" aria-pressed="false" class="scale-btn px-2.5 py-1 rounded-[6px] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]">115%</button>
+        <button type="button" data-scale="1.3" aria-pressed="false" class="scale-btn px-2.5 py-1 rounded-[6px] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]">130%</button>
       </div>
-      <button type="button" id="toggle-spacing" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
+      <button type="button" id="toggle-spacing" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
         Relaxed Spacing: Off
       </button>
-      <button type="button" id="toggle-focus" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
-        High-Contrast Focus: Off
+      <button type="button" id="toggle-focus" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
+        Stronger Keyboard Outline: Off
       </button>
-      <button type="button" id="toggle-motion" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
+      <button type="button" id="toggle-motion" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]">
         Reduce Motion: Off
       </button>
     </div>
@@ -222,26 +237,25 @@
 </div>
 
 <!-- Sticky Frosted Editorial Header -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-[#C6CCD4]">
+<header class="lg:sticky lg:top-0 z-40 bg-white/95 backdrop-blur border-b border-[#C6CCD4]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
     <div class="flex items-center gap-3.5">
       <div class="w-9 h-9 rounded-[10px] bg-[#643889] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0" aria-hidden="true">IA</div>
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <span class="ia-wordmark text-base sm:text-lg text-[#1F2328] tracking-tight">Inquisitive Access</span>
-          <span class="text-xs font-semibold text-[#4B515A]">Strategy &amp; Systems</span>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#F3EFF7] text-[#643889]">WCAG 2.1 AA</span>
+          <span class="hidden sm:inline text-sm font-semibold text-[#4B515A]">Strategy &amp; Systems</span>
         </div>
         <p class="text-sm text-[#4B515A]">Pathways Map Build 2.0 &bull; Project, Product &amp; Validation Hub</p>
       </div>
     </div>
-    <nav aria-label="Primary sections" class="flex flex-wrap items-center gap-1.5">
-      <a href="#overview" aria-current="location" class="nav-pill active px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Overview</a>
-      <a href="#interactive-hub" class="nav-pill px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Maps, Videos &amp; Docs</a>
-      <a href="#funding" class="nav-pill px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Funding &amp; Partnerships</a>
-      <a href="#layers" class="nav-pill px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Layers &amp; 6 Phases</a>
-      <a href="#validation" class="nav-pill px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Validation &amp; Logic</a>
-      <a href="#walkthrough" class="nav-pill px-3 py-2 rounded-full text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Walkthrough</a>
+    <nav aria-label="Primary sections" class="nav-scroll flex flex-nowrap lg:flex-wrap items-center gap-1.5 overflow-x-auto lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 lg:pb-0">
+      <a href="#overview" aria-current="location" class="nav-pill active px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">What it is</a>
+      <a href="#interactive-hub" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Maps &amp; videos</a>
+      <a href="#funding" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Support the work</a>
+      <a href="#layers" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">How it works</a>
+      <a href="#validation" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">How we check it</a>
+      <a href="#walkthrough" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Try a session</a>
     </nav>
   </div>
 </header>
@@ -256,6 +270,9 @@
         <h1 id="overview-heading" class="text-3xl sm:text-4xl font-extrabold text-[#1F2328] tracking-tight leading-tight ia-title-rule">
           Pathways Map Build 2.0: Project, Product &amp; Validation Hub
         </h1>
+        <p class="text-lg font-semibold text-[#4E2C6B]">
+          For funders, partners, policy leads and rights holders. Choose your role below to see what matters to you, or start with the maps.
+        </p>
         <p class="text-base text-[#1F2328]">
           Families should not have to serve as the connective tissue between public systems. Minnesota&rsquo;s child-serving systems organize authority vertically inside individual agencies, while children, youth, and caregivers cross those boundaries every day.
         </p>
@@ -265,7 +282,7 @@
 
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="#interactive-hub" class="ia-btn-primary px-5 py-3 text-sm inline-flex items-center gap-2">
-            <span>Explore Maps, Videos &amp; Docs</span>
+            <span>See the maps and videos</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
           <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-secondary px-5 py-3 text-sm inline-flex items-center gap-2 border border-[#B0B7C3]">
@@ -311,7 +328,7 @@
         <div id="audience-card" role="tabpanel" aria-labelledby="tab-aud-funders" aria-live="polite" class="ia-callout space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8D0E2] pb-2.5">
             <h2 id="aud-title" class="text-lg font-bold text-[#1F2328]">For Funders, Philanthropy &amp; Civic Sponsors</h2>
-            <span id="aud-tag" class="px-2.5 py-1 rounded-full bg-white text-xs font-bold text-[#643889] border border-[#D8D0E2]">Standalone Packages</span>
+            <span id="aud-tag" class="px-2.5 py-1 rounded-full bg-white text-sm font-bold text-[#643889] border border-[#D8D0E2]">Standalone Packages</span>
           </div>
           <p id="aud-summary" class="text-base text-[#1F2328]">
             Support specific, high-leverage work now without committing to every future phase. Phase 1 validates a source-traceable statutory baseline and establishes durable Open-Core public stewardship.
@@ -439,7 +456,7 @@
       <div id="kumu-panel" role="tabpanel" aria-labelledby="tab-kumu-build2" class="space-y-4">
         <div id="kumu-notice-box" aria-live="polite" class="ia-callout space-y-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-[#643889] text-white text-xs font-bold uppercase tracking-wider">Notice &middot; Exploratory Prototype Only</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#643889] text-white text-sm font-bold uppercase tracking-wider">Notice &middot; Exploratory Prototype Only</span>
             <span class="text-sm font-bold text-[#1F2328]">Build 2.0 (~3,000+ elements, ~4,500 connections)</span>
           </div>
           <p class="text-base text-[#1F2328]">
@@ -454,10 +471,11 @@
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <button type="button" id="toggle-kumu-embed" aria-expanded="false" aria-controls="kumu-frame-container" class="ia-btn-primary px-4 py-2.5 text-sm">
-              Load Interactive Kumu Map Below
+              Show the map here
             </button>
-            <a id="kumu-direct-link" href="https://embed.kumu.io/cd57023a1b25004ab7c033c61801b93e" target="_blank" rel="noopener noreferrer" class="ia-btn-secondary px-4 py-2.5 text-sm inline-flex items-center border border-[#B0B7C3]">
-              Open Map in New Tab <span class="sr-only">(opens in a new tab)</span> <span aria-hidden="true">&#8599;</span>
+            <p class="sm:hidden w-full text-sm text-[#4B515A]">The map is easiest to use in its own tab on a phone.</p>
+            <a id="kumu-direct-link" href="https://embed.kumu.io/cd57023a1b25004ab7c033c61801b93e" target="_blank" rel="noopener noreferrer" class="ia-btn-secondary order-first sm:order-none px-4 py-2.5 text-sm inline-flex items-center border border-[#B0B7C3]">
+              Open the map in a new tab <span class="sr-only">(opens in a new tab)</span> <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
@@ -467,7 +485,7 @@
         </p>
 
         <div id="kumu-frame-container" class="hidden rounded-[10px] overflow-hidden border border-[#C6CCD4] bg-[#EEF0F3]">
-          <iframe id="kumu-iframe" src="" title="Pathways Map Build 2.0 Exploratory Prototype Interactive Canvas" class="w-full h-[520px] border-0" loading="lazy"></iframe>
+          <iframe id="kumu-iframe" src="" title="Pathways Map Build 2.0 Exploratory Prototype Interactive Canvas" class="w-full h-[420px] sm:h-[520px] border-0" loading="lazy"></iframe>
         </div>
       </div>
     </div>
@@ -517,7 +535,7 @@
               <div class="ia-eyebrow">Companion Working Drafts</div>
               <h3 class="text-xl font-bold text-[#1F2328] mt-1">Project &amp; Product Document Library</h3>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Google Drive</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Google Drive</span>
           </div>
           <p class="text-base text-[#1F2328]">
             Explore the full branded working drafts in depth—covering product design, staged business-case logic, funding and partnership needs, the six-phase project roadmap, and the poster presentation and its references:
@@ -583,9 +601,9 @@
             Query our uploaded project briefs, product plans, and evaluation materials directly in the public NotebookLM workspace.
           </p>
           <div class="space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-sm font-bold text-[#1F2328]">Sample Prompts (Activate to Copy):</span>
-              <span id="copy-status" aria-live="polite" class="text-xs font-bold text-[#643889]">Ready</span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="text-sm font-bold text-[#1F2328]">Sample questions. Tap one to copy it:</span>
+              <span id="copy-status" aria-live="polite" class="text-sm font-bold text-[#643889]"></span>
             </div>
             <button type="button" data-prompt="What are the standalone funding packages and partnership asks for Phase 1, and how do decision gates protect funders?" class="prompt-copy w-full text-left p-3 rounded-[10px] bg-[#EEF0F3] hover:bg-[#F3EFF7] border border-[#C6CCD4] text-sm text-[#1F2328] transition">
               &ldquo;What are the standalone funding packages and partnership asks for Phase 1?&rdquo;
@@ -636,22 +654,22 @@
           <div id="fview-packages" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-4 rounded-[12px] bg-[#F3EFF7] border border-[#D8D0E2] space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#643889]">Package 1 &middot; Governance</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#643889]">Package 1 &middot; Governance</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Open-Core &amp; Joint Stewardship</h3>
                 <p class="text-sm text-[#1F2328]">Establishes a shared public-commons charter for Minnesota&rsquo;s statutory dataset alongside clear creator-owned methodology boundaries and anti-harm guardrails.</p>
               </div>
               <div class="p-4 rounded-[12px] bg-[#EEF0F3] space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#643889]">Package 2 &middot; Continuity</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#643889]">Package 2 &middot; Continuity</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Capacity, Tooling &amp; Source Register</h3>
                 <p class="text-sm text-[#1F2328]">Supports protected lead time, policy-surveillance update tracking, migration off a student Kumu account, and a workload/compute cost baseline.</p>
               </div>
               <div class="p-4 rounded-[12px] bg-[#EEF0F3] space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#643889]">Package 3 &middot; Viability</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#643889]">Package 3 &middot; Viability</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Phase 1 Build 2.0 Validation</h3>
                 <p class="text-sm text-[#1F2328]">Funds a second human coder, policy-lead and practitioner source checks, budgeted accessible participation, and lived-experience Ideal-benchmark input across three focal areas.</p>
               </div>
               <div class="p-4 rounded-[12px] bg-[#EEF0F3] space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#643889]">Package 4 &middot; Reach</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#643889]">Package 4 &middot; Reach</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Leader-Ready Demonstration</h3>
                 <p class="text-sm text-[#1F2328]">Delivers an accessible presentation view and concise peer-state briefs so busy leaders and partners can inspect pathways without reading technical documentation.</p>
               </div>
@@ -665,12 +683,12 @@
           <div id="fview-opencore" class="hidden space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="ia-callout-success space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#1B6B4C]">Tier 1 &middot; Open Public Commons</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#1B6B4C]">Tier 1 &middot; Open Public Commons</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Minnesota Statutory Dataset &amp; Protocol</h3>
                 <p class="text-sm text-[#1F2328]">Maintained as open, source-traceable public infrastructure so agencies, legislators, navigators, and communities hold lasting access across administrative transitions without vendor lock-in.</p>
               </div>
               <div class="ia-callout space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#643889]">Tier 2 &middot; Inquisitive Access</div>
+                <div class="text-sm font-bold uppercase tracking-wider text-[#643889]">Tier 2 &middot; Inquisitive Access</div>
                 <h3 class="text-base font-bold text-[#1F2328]">Cross-State Replication &amp; Mission-Locked Tools</h3>
                 <p class="text-sm text-[#1F2328]">Carves out pre-existing dual-mapping methodology and multi-state adaptation under public-benefit guardrails that prohibit punitive or surveillance use against families or culturally specific providers.</p>
               </div>
@@ -685,10 +703,10 @@
           <!-- Tab 3: Filterable Partnership Asks -->
           <div id="fview-asks" class="hidden space-y-4">
             <div class="flex flex-wrap gap-2" role="group" aria-label="Filter partnership opportunities by domain">
-              <button type="button" data-askfilter="all" aria-pressed="true" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#643889] text-xs font-bold transition">All Asks</button>
-              <button type="button" data-askfilter="eval" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Evaluation &amp; Coding</button>
-              <button type="button" data-askfilter="tech" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Tech &amp; Modeling</button>
-              <button type="button" data-askfilter="policy" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Policy, Tribal &amp; Venture</button>
+              <button type="button" data-askfilter="all" aria-pressed="true" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#643889] text-sm font-bold transition">All Asks</button>
+              <button type="button" data-askfilter="eval" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Evaluation &amp; Coding</button>
+              <button type="button" data-askfilter="tech" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Tech &amp; Modeling</button>
+              <button type="button" data-askfilter="policy" aria-pressed="false" class="ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Policy, Tribal &amp; Venture</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div data-askcat="eval" class="ask-item p-3.5 rounded-[10px] bg-[#EEF0F3]">
@@ -727,7 +745,7 @@
             <div class="ia-eyebrow">Ecosystem &amp; Visual Architecture</div>
             <h3 class="text-lg font-bold text-[#1F2328] mt-1">Rights-Holder &amp; Partner Landscape</h3>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Miro Workspace</span>
+          <span class="px-2.5 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Miro Workspace</span>
         </div>
         <p class="text-sm text-[#1F2328]">
           Adapted from our validation power-and-interest mapping—distinguishing institutional decision power over validation resources from inherent rights and Tribal sovereignty:
@@ -736,23 +754,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div class="p-3.5 rounded-[10px] bg-[#F3EFF7] border border-[#D8D0E2]">
             <div class="font-bold text-[#4E2C6B]">Rights Holders &amp; Co-Designers</div>
-            <p class="text-[#1F2328] mt-1 text-xs sm:text-sm">MN children, youth &amp; families, disabled rights holders shaping access, 11 sovereign Tribal Nations, and community practitioners.</p>
+            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">MN children, youth &amp; families, disabled rights holders shaping access, 11 sovereign Tribal Nations, and community practitioners.</p>
           </div>
           <div class="p-3.5 rounded-[10px] bg-[#EEF0F3]">
             <div class="font-bold text-[#1F2328]">System &amp; Agency Leaders</div>
-            <p class="text-[#1F2328] mt-1 text-xs sm:text-sm">Policy leads and leadership across DCYF, DHS, MDH, MDE, Children&rsquo;s Cabinet, Ombuds offices, counties, and school districts.</p>
+            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">Policy leads and leadership across DCYF, DHS, MDH, MDE, Children&rsquo;s Cabinet, Ombuds offices, counties, and school districts.</p>
           </div>
           <div class="p-3.5 rounded-[10px] bg-[#EEF0F3]">
             <div class="font-bold text-[#1F2328]">Research &amp; Civic Builders</div>
-            <p class="text-[#1F2328] mt-1 text-xs sm:text-sm">University technology, evaluation, and NLP partners, independent source validators, and philanthropic builders.</p>
+            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">University technology, evaluation, and NLP partners, independent source validators, and philanthropic builders.</p>
           </div>
           <div class="p-3.5 rounded-[10px] bg-[#EEF0F3]">
             <div class="font-bold text-[#1F2328]">Context &amp; Data Custodians</div>
-            <p class="text-[#1F2328] mt-1 text-xs sm:text-sm">Legislature, executive leadership, commercial payors, agency data custodians, and institutional review offices.</p>
+            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">Legislature, executive leadership, commercial payors, agency data custodians, and institutional review offices.</p>
           </div>
         </div>
 
-        <div class="ia-callout text-xs sm:text-sm text-[#1F2328]">
+        <div class="ia-callout text-sm sm:text-sm text-[#1F2328]">
           <strong>Sovereignty Guardrail:</strong> Placement in any validation grid never diminishes rights-holder standing or Tribal Nation sovereignty; government-to-government relationships remain distinct from interagency coordination.
         </div>
 
@@ -802,7 +820,7 @@
               <h3 id="lay-title" class="text-lg font-bold text-[#1F2328]">Intended Layer: State-Level Official Government Prescriptions</h3>
               <p id="lay-phase" class="text-sm text-[#4B515A]">Primary focus of Phase 1 source-fidelity checks and Method A walkthroughs</p>
             </div>
-            <span id="lay-badge" class="px-3 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Strict Source Boundary</span>
+            <span id="lay-badge" class="px-3 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Strict Source Boundary</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="bg-[#EEF0F3] p-4 rounded-[10px]">
@@ -829,29 +847,29 @@
           <div class="p-4 rounded-[10px] bg-[#EEF0F3]">
             <div class="flex items-center justify-between gap-2">
               <span class="text-sm font-bold text-[#1F2328]">1. Comprehensive Children&rsquo;s Mental Health Act</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Initial Slice Coded</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Initial Slice Coded</span>
             </div>
-            <div class="text-xs font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect;&sect; 245.487&ndash;245.4889</div>
+            <div class="text-sm font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect;&sect; 245.487&ndash;245.4889</div>
             <p class="text-sm text-[#1F2328] mt-1">Minnesota&rsquo;s foundational System of Care statute assigning state coordination and local county system duties.</p>
           </div>
           <div class="p-4 rounded-[10px] bg-[#EEF0F3]">
             <div class="flex items-center justify-between gap-2">
               <span class="text-sm font-bold text-[#1F2328]">2. School-Linked Behavioral Health</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#FDF4F1] text-[#B23A16] text-xs font-bold border border-[#E5B8AA]">To Be Coded</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#FDF4F1] text-[#B23A16] text-sm font-bold border border-[#E5B8AA]">To Be Coded</span>
             </div>
-            <div class="text-xs font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect; 245.4901</div>
+            <div class="text-sm font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect; 245.4901</div>
             <p class="text-sm text-[#1F2328] mt-1">Examined as an example of a successful cross-system grant and policy structure connecting schools and behavioral health.</p>
           </div>
           <div class="p-4 rounded-[10px] bg-[#EEF0F3]">
             <div class="flex items-center justify-between gap-2">
               <span class="text-sm font-bold text-[#1F2328]">3. Third Path to Residential Treatment</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Initial Slice Coded</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Initial Slice Coded</span>
             </div>
-            <div class="text-xs font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect; 245.4885 &amp; &sect; 254B.0503; DHS Guidance</div>
+            <div class="text-sm font-semibold text-[#4B515A] mt-0.5">Minn. Stat. &sect; 245.4885 &amp; &sect; 254B.0503; DHS Guidance</div>
             <p class="text-sm text-[#1F2328] mt-1">Sits where children&rsquo;s mental health and child welfare meet, tracing level-of-care authority by funding route.</p>
           </div>
         </div>
-        <p class="text-xs text-[#4B515A]">
+        <p class="text-sm text-[#4B515A]">
           Note: Laws of Minnesota 2026, ch. 121 continuity-of-care provisions were coded end-to-end as an earlier proof of concept and remain in the wider map.
         </p>
       </div>
@@ -864,31 +882,31 @@
           <div class="ia-eyebrow">Six-Phase Development Blueprint</div>
           <h3 class="text-xl font-bold text-[#1F2328] mt-1">From Source-Traceable Mapping to Dynamic Modeling Readiness</h3>
         </div>
-        <span class="px-3 py-1 rounded-full bg-[#F3EFF7] text-xs font-bold text-[#643889]">Each Phase Ends: Continue &bull; Change Course &bull; Stop</span>
+        <span class="px-3 py-1 rounded-full bg-[#F3EFF7] text-sm font-bold text-[#643889]">Each Phase Ends: Continue &bull; Change Course &bull; Stop</span>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" role="group" aria-label="Select one of the six blueprint phases">
-        <button type="button" aria-pressed="true" data-phase="1" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#643889] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="true" data-phase="1" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#643889] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase opacity-80">Established</span>
           Phase 1: Validate
         </button>
-        <button type="button" aria-pressed="false" data-phase="2" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="false" data-phase="2" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase text-[#4B515A]">Established</span>
           Phase 2: 3 Layers
         </button>
-        <button type="button" aria-pressed="false" data-phase="3" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="false" data-phase="3" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase text-[#4B515A]">Candidate</span>
           Phase 3: Gates
         </button>
-        <button type="button" aria-pressed="false" data-phase="4" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="false" data-phase="4" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase text-[#4B515A]">Candidate</span>
           Phase 4: Burden
         </button>
-        <button type="button" aria-pressed="false" data-phase="5" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="false" data-phase="5" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase text-[#4B515A]">Parallel</span>
           Phase 5: Evaluation
         </button>
-        <button type="button" aria-pressed="false" data-phase="6" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition">
+        <button type="button" aria-pressed="false" data-phase="6" class="phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition">
           <span class="block text-[11px] uppercase text-[#4B515A]">Candidate</span>
           Phase 6: Modeling
         </button>
@@ -896,12 +914,12 @@
 
       <div id="phase-detail" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
         <div class="ia-callout space-y-1.5">
-          <div id="ph-status" class="text-xs font-bold uppercase tracking-wider text-[#643889]">Phase 1 &middot; Established Direction (Current MVB)</div>
+          <div id="ph-status" class="text-sm font-bold uppercase tracking-wider text-[#643889]">Phase 1 &middot; Established Direction (Current MVB)</div>
           <h4 id="ph-title" class="text-base font-bold text-[#1F2328]">Coding &amp; Validating the Three Focal Areas</h4>
           <p id="ph-what" class="text-sm text-[#1F2328]">Completes manual, human-reviewed coding of the three focal areas, checks inter-coder reliability with at least one additional human coder, defines an initial Ideal benchmark, and runs task-based usability and accessibility walkthroughs.</p>
         </div>
         <div class="bg-[#EEF0F3] p-4 rounded-[10px] space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#4E2C6B]">What This Phase Gives a Leader</div>
+          <div class="text-sm font-bold uppercase tracking-wider text-[#4E2C6B]">What This Phase Gives a Leader</div>
           <p id="ph-leader" class="text-sm text-[#1F2328]">A leader can see the exact official source behind each coded requirement in the three areas, how source coverage and coding agreement were verified, and whether users can trace duties independently—while keeping clear that Phase 1 does not yet show day-to-day practice.</p>
         </div>
       </div>
@@ -927,15 +945,15 @@
           <div class="ia-eyebrow">Validation Program Logic Flow &amp; Pre-Session Readiness</div>
           <h3 class="text-lg font-bold text-[#1F2328] mt-1">Inputs &rarr; Activities &rarr; Outputs &rarr; Short-Term &amp; Long-Term Outcomes</h3>
         </div>
-        <span class="px-3 py-1 rounded-full bg-[#EEF0F3] text-xs font-bold text-[#1F2328]">Zero PHI &bull; Separate Recording Consent</span>
+        <span class="px-3 py-1 rounded-full bg-[#EEF0F3] text-sm font-bold text-[#1F2328]">Zero PHI &bull; Separate Recording Consent</span>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2" role="group" aria-label="Explore the five stages of the validation logic model">
-        <button type="button" aria-pressed="true" data-logic="inputs" class="logic-pill py-2 px-3 rounded-[10px] border border-[#643889] text-xs sm:text-sm font-bold transition">1. Inputs</button>
-        <button type="button" aria-pressed="false" data-logic="activities" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold transition">2. Activities</button>
-        <button type="button" aria-pressed="false" data-logic="outputs" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold transition">3. Outputs</button>
-        <button type="button" aria-pressed="false" data-logic="short" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold transition">4. Short-Term</button>
-        <button type="button" aria-pressed="false" data-logic="long" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold transition">5. Long-Term</button>
+        <button type="button" aria-pressed="true" data-logic="inputs" class="logic-pill py-2 px-3 rounded-[10px] border border-[#643889] text-sm sm:text-sm font-bold transition">1. Inputs</button>
+        <button type="button" aria-pressed="false" data-logic="activities" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold transition">2. Activities</button>
+        <button type="button" aria-pressed="false" data-logic="outputs" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold transition">3. Outputs</button>
+        <button type="button" aria-pressed="false" data-logic="short" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold transition">4. Short-Term</button>
+        <button type="button" aria-pressed="false" data-logic="long" class="logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold transition">5. Long-Term</button>
       </div>
 
       <div id="logic-detail" aria-live="polite" class="ia-callout space-y-2">
@@ -969,7 +987,7 @@
               <h3 id="meth-title" class="text-lg font-bold text-[#1F2328]">Method A: Intended-Layer Usability Walkthroughs</h3>
               <p id="meth-who" class="text-sm text-[#4B515A]">Who: Policy leads matched to each of the three focal areas (&gt;1 per area)</p>
             </div>
-            <span id="meth-q" class="px-3 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-xs font-bold">Tier 1: U1, U2, U3 (+ Bounded E2)</span>
+            <span id="meth-q" class="px-3 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Tier 1: U1, U2, U3 (+ Bounded E2)</span>
           </div>
           <p id="meth-desc" class="text-base text-[#1F2328]">
             Policy leads complete a baseline workflow survey, receive an advance access-preference invitation, watch a prerecorded neutral orientation, and complete three matched tasks with think-aloud observation and a structured debrief.
@@ -990,8 +1008,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span class="text-sm font-bold text-[#1F2328]">Key Evaluation Question Tiers</span>
             <div class="inline-flex rounded-[10px] p-1 bg-[#EEF0F3] border border-[#C6CCD4]" role="group" aria-label="Switch evaluation question tier">
-              <button type="button" id="btn-tier1" aria-pressed="true" class="px-3 py-1.5 rounded-[8px] text-xs font-bold bg-[#643889] text-white transition">Tier 1 (Round 1 Active)</button>
-              <button type="button" id="btn-tier2" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition">Tier 2 (Larger Horizon)</button>
+              <button type="button" id="btn-tier1" aria-pressed="true" class="px-3 py-1.5 rounded-[8px] text-sm font-bold bg-[#643889] text-white transition">Tier 1 (Round 1 Active)</button>
+              <button type="button" id="btn-tier2" aria-pressed="false" class="px-3 py-1.5 rounded-[8px] text-sm font-bold text-[#1F2328] transition">Tier 2 (Larger Horizon)</button>
             </div>
           </div>
           <div id="tier-summary" aria-live="polite" class="text-sm text-[#1F2328] bg-[#EEF0F3] p-4 rounded-[10px] space-y-3"></div>
@@ -1010,7 +1028,7 @@
         <details class="bg-[#EEF0F3] rounded-[10px] p-3 text-sm">
           <summary class="font-bold text-[#643889] cursor-pointer">View Accessible GAO Design Matrix Table</summary>
           <div class="overflow-x-auto mt-2">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <table class="w-full text-left border-collapse text-sm sm:text-sm">
               <caption class="sr-only">GAO Design Matrix Method Roles for Tier 1 Questions</caption>
               <thead>
                 <tr class="border-b border-[#C6CCD4]">
@@ -1049,7 +1067,7 @@
             </table>
           </div>
         </details>
-        <p class="text-xs text-[#4B515A] text-center">
+        <p class="text-sm text-[#4B515A] text-center">
           Note: Method C (conditional story data) and Method E (agency evaluability &amp; data availability) inform Tier 2 horizon questions rather than Round 1 U1&ndash;U4 metrics.
         </p>
       </div>
@@ -1075,7 +1093,7 @@
             <div class="ia-eyebrow">Simulated Task &middot; Third Path to Residential Treatment</div>
             <h3 class="text-lg font-bold text-[#1F2328] mt-1">Trace Level-of-Care Authority &amp; Linked Conditions</h3>
           </div>
-          <span class="px-3 py-1 rounded-full bg-[#EEF0F3] text-xs font-bold text-[#1F2328]">Minn. Stat. &sect; 245.4885 &amp; &sect; 254B.0503</span>
+          <span class="px-3 py-1 rounded-full bg-[#EEF0F3] text-sm font-bold text-[#1F2328]">Minn. Stat. &sect; 245.4885 &amp; &sect; 254B.0503</span>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="Walkthrough steps">
@@ -1088,7 +1106,7 @@
         <div id="step-content" aria-live="polite" class="ia-callout space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-sm font-bold uppercase tracking-wider text-[#643889]">Step 1: Prerecorded Neutral Orientation</span>
-            <span class="text-xs font-bold text-[#4B515A]">No Legal Coaching Rule</span>
+            <span class="text-sm font-bold text-[#4B515A]">No Legal Coaching Rule</span>
           </div>
           <p class="text-base text-[#1F2328]">
             Participant views a standardized prerecorded walkthrough built on an out-of-scope statutory example to learn map navigation mechanics without receiving legal meaning or task answers. Participant may replay the recording or adjust pacing at any time.
@@ -1145,7 +1163,7 @@
         WCAG 2.1 AA (MN Digital Accessibility Standard v4)
       </div>
     </div>
-    <p class="text-xs text-[#4B515A] border-t border-[#D8DCE3] pt-3">
+    <p class="text-sm text-[#4B515A] border-t border-[#D8DCE3] pt-3">
       <strong>Working-Draft &amp; Positionality Notice:</strong> Non-final working draft hub. Katharine Alsop also serves as Children&rsquo;s Mental Health Innovation Consultant at the Minnesota Department of Children, Youth, and Families (DCYF) and completes graduate study at the University of Minnesota (Certificate in Disability Policy &amp; Services; Minor in Integrative Leadership). Affiliations are shared for transparency; this independent hub is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Approved AI tools supported drafting and organization as a documented executive-function accessibility accommodation; all analytical decisions and source checks are human-verified.
     </p>
   </div>
@@ -1162,10 +1180,10 @@
       htmlEl.style.setProperty('--ia-scale', val);
       scaleBtns.forEach(function(b) {
         b.setAttribute('aria-pressed', 'false');
-        b.className = 'scale-btn px-2.5 py-1 rounded-[6px] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]';
+        b.className = 'scale-btn px-2.5 py-1 rounded-[6px] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]';
       });
       btn.setAttribute('aria-pressed', 'true');
-      btn.className = 'scale-btn px-2.5 py-1 rounded-[6px] text-xs font-bold bg-[#643889] text-white';
+      btn.className = 'scale-btn px-2.5 py-1 rounded-[6px] text-sm font-bold bg-[#643889] text-white';
     });
   });
 
@@ -1177,12 +1195,12 @@
       btn.setAttribute('aria-pressed', String(active));
       btn.textContent = label + ': ' + (active ? 'On' : 'Off');
       btn.className = active
-        ? 'px-3 py-1.5 rounded-[8px] bg-[#643889] border border-[#643889] text-xs font-bold text-white'
-        : 'px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3]';
+        ? 'px-3 py-1.5 rounded-[8px] bg-[#643889] border border-[#643889] text-sm font-bold text-white'
+        : 'px-3 py-1.5 rounded-[8px] bg-white border border-[#C6CCD4] text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3]';
     });
   }
   wirePrefToggle('toggle-spacing', 'relaxed-spacing', 'Relaxed Spacing');
-  wirePrefToggle('toggle-focus', 'strong-focus', 'High-Contrast Focus');
+  wirePrefToggle('toggle-focus', 'strong-focus', 'Stronger Keyboard Outline');
   wirePrefToggle('toggle-motion', 'reduce-motion', 'Reduce Motion');
 
   /* 2. Keyboard Navigation for WAI-ARIA Tablists */
@@ -1393,7 +1411,7 @@
       noticeClass: 'ia-callout space-y-2',
       noticeHtml:
         '<div class="flex flex-wrap items-center gap-2">' +
-          '<span class="px-2.5 py-0.5 rounded-full bg-[#643889] text-white text-xs font-bold uppercase tracking-wider">Notice &middot; Exploratory Prototype Only</span>' +
+          '<span class="px-2.5 py-0.5 rounded-full bg-[#643889] text-white text-sm font-bold uppercase tracking-wider">Notice &middot; Exploratory Prototype Only</span>' +
           '<span class="text-sm font-bold text-[#1F2328]">Build 2.0 (~3,000+ elements, ~4,500 connections)</span>' +
         '</div>' +
         '<p class="text-base text-[#1F2328]">' +
@@ -1408,7 +1426,7 @@
       noticeClass: 'ia-callout-alert space-y-2',
       noticeHtml:
         '<div class="flex flex-wrap items-center gap-2">' +
-          '<span class="px-2.5 py-0.5 rounded-full bg-[#B23A16] text-white text-xs font-bold uppercase tracking-wider">Warning &middot; Early Draft With Known Errors</span>' +
+          '<span class="px-2.5 py-0.5 rounded-full bg-[#B23A16] text-white text-sm font-bold uppercase tracking-wider">Warning &middot; Early Draft With Known Errors</span>' +
           '<span class="text-sm font-bold text-[#1F2328]">Build 1.0 (Archival Fellowship Prototype)</span>' +
         '</div>' +
         '<p class="text-base text-[#1F2328]">' +
@@ -1462,11 +1480,11 @@
       kumuIframe.title = kumuBuilds[currentKumuKey].iframeTitle;
       kumuFrameContainer.classList.remove('hidden');
       toggleKumuBtn.setAttribute('aria-expanded', 'true');
-      toggleKumuBtn.textContent = 'Hide Interactive Kumu Map';
+      toggleKumuBtn.textContent = 'Hide the map';
     } else {
       kumuFrameContainer.classList.add('hidden');
       toggleKumuBtn.setAttribute('aria-expanded', 'false');
-      toggleKumuBtn.textContent = 'Load Interactive Kumu Map Below';
+      toggleKumuBtn.textContent = 'Show the map here';
     }
   });
 
@@ -1512,7 +1530,7 @@
   promptBtns.forEach(function(btn) {
     btn.addEventListener('click', function() {
       const text = btn.getAttribute('data-prompt');
-      try {
+      function legacyCopy() {
         const tempInput = document.createElement('textarea');
         tempInput.value = text;
         tempInput.setAttribute('readonly', '');
@@ -1520,14 +1538,35 @@
         tempInput.style.left = '-9999px';
         document.body.appendChild(tempInput);
         tempInput.select();
-        document.execCommand('copy');
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
         document.body.removeChild(tempInput);
-        copyStatus.textContent = 'Copied! Paste into NotebookLM';
-      } catch (err) {
-        copyStatus.textContent = 'Selected — open NotebookLM';
+        return ok;
+      }
+      function report(ok) {
+        copyStatus.textContent = ok
+          ? 'Copied. Paste it into NotebookLM.'
+          : 'Could not copy. Press and hold the question to copy it by hand.';
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() { report(true); }, function() { report(legacyCopy()); });
+      } else {
+        report(legacyCopy());
       }
     });
   });
+
+  /* Display options toggle (phones only; always open on wider screens) */
+  (function() {
+    const t = document.getElementById('display-prefs-toggle');
+    const c = document.getElementById('display-prefs-controls');
+    if (!t || !c) return;
+    t.addEventListener('click', function() {
+      const open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', open ? 'false' : 'true');
+      c.classList.toggle('hidden', open);
+    });
+  })();
 
   /* 7. Funding & Partnership Tabs + Filter Pills */
   const fundingTabs = document.querySelectorAll('.funding-tab');
@@ -1564,10 +1603,10 @@
       const filter = btn.getAttribute('data-askfilter');
       askFilterBtns.forEach(function(b) {
         b.setAttribute('aria-pressed', 'false');
-        b.className = 'ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-xs font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition';
+        b.className = 'ask-filter-btn px-3 py-1.5 rounded-full border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition';
       });
       btn.setAttribute('aria-pressed', 'true');
-      btn.className = 'ask-filter-btn px-3 py-1.5 rounded-full border border-[#643889] text-xs font-bold transition';
+      btn.className = 'ask-filter-btn px-3 py-1.5 rounded-full border border-[#643889] text-sm font-bold transition';
 
       askItems.forEach(function(item) {
         const match = filter === 'all' || item.getAttribute('data-askcat') === filter;
@@ -1667,10 +1706,10 @@
       const d = phaseData[k];
       phasePills.forEach(function(p) {
         p.setAttribute('aria-pressed', 'false');
-        p.className = 'phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold text-left transition';
+        p.className = 'phase-pill py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold text-left transition';
       });
       pill.setAttribute('aria-pressed', 'true');
-      pill.className = 'phase-pill py-2.5 px-3 rounded-[10px] border border-[#643889] text-xs sm:text-sm font-bold text-left transition';
+      pill.className = 'phase-pill py-2.5 px-3 rounded-[10px] border border-[#643889] text-sm sm:text-sm font-bold text-left transition';
 
       document.getElementById('ph-status').textContent = d.status;
       document.getElementById('ph-title').textContent = d.title;
@@ -1710,10 +1749,10 @@
       const d = logicData[k];
       logicPills.forEach(function(p) {
         p.setAttribute('aria-pressed', 'false');
-        p.className = 'logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-xs sm:text-sm font-bold transition';
+        p.className = 'logic-pill py-2 px-3 rounded-[10px] border border-[#C6CCD4] bg-[#EEF0F3] text-[#1F2328] hover:bg-[#F3EFF7] text-sm sm:text-sm font-bold transition';
       });
       pill.setAttribute('aria-pressed', 'true');
-      pill.className = 'logic-pill py-2 px-3 rounded-[10px] border border-[#643889] text-xs sm:text-sm font-bold transition';
+      pill.className = 'logic-pill py-2 px-3 rounded-[10px] border border-[#643889] text-sm sm:text-sm font-bold transition';
 
       document.getElementById('log-title').textContent = d.title;
       document.getElementById('log-body').textContent = d.body;
@@ -1808,16 +1847,16 @@
   btnTier1.addEventListener('click', function() {
     btnTier1.setAttribute('aria-pressed', 'true');
     btnTier2.setAttribute('aria-pressed', 'false');
-    btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold bg-[#643889] text-white transition';
-    btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition';
+    btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-sm font-bold bg-[#643889] text-white transition';
+    btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-sm font-bold text-[#1F2328] transition';
     renderTier('t1');
   });
 
   btnTier2.addEventListener('click', function() {
     btnTier1.setAttribute('aria-pressed', 'false');
     btnTier2.setAttribute('aria-pressed', 'true');
-    btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold bg-[#4E2C6B] text-white transition';
-    btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-xs font-bold text-[#1F2328] transition';
+    btnTier2.className = 'px-3 py-1.5 rounded-[8px] text-sm font-bold bg-[#4E2C6B] text-white transition';
+    btnTier1.className = 'px-3 py-1.5 rounded-[8px] text-sm font-bold text-[#1F2328] transition';
     renderTier('t2');
   });
 
@@ -1938,7 +1977,7 @@
       document.getElementById('step-content').innerHTML =
         '<div class="flex flex-wrap items-center justify-between gap-2">' +
           '<span class="text-sm font-bold uppercase tracking-wider text-[#643889]">' + s.title + '</span>' +
-          '<span class="text-xs font-bold text-[#4B515A]">' + s.tag + '</span>' +
+          '<span class="text-sm font-bold text-[#4B515A]">' + s.tag + '</span>' +
         '</div>' +
         '<p class="text-base text-[#1F2328]">' + s.desc + '</p>' +
         '<div class="p-3.5 rounded-[10px] bg-white border border-[#C6CCD4] text-sm text-[#1F2328]">' + s.box + '</div>';
