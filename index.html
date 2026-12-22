@@ -6,7 +6,7 @@
 <title>Pathways Map Build 2.0 | Inquisitive Access Project, Product &amp; Validation Hub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;600;700;800&family=Lora:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="tailwind.css">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
@@ -200,6 +200,53 @@
     border-width: 2px;
     background-color: var(--ia-lilac);
   }
+  /* Look C: full-width colour bands */
+  :root { --ia-deep:#3B1F57; --ia-night:#160D26; --ia-amber:#F2B632; --ia-mist2:#F1EFF4; --ia-font-serif:'Lora', Georgia, serif; }
+  .ia-hero { position:relative; color:#fff; padding:28px 20px 80px; overflow:hidden;
+    background:radial-gradient(60% 70% at 18% 30%,#5B3A9E 0,transparent 60%),radial-gradient(50% 60% at 85% 25%,#2F5BA8 0,transparent 60%),radial-gradient(60% 70% at 70% 95%,#9B3F7A 0,transparent 60%),#1D0F33; }
+  .ia-hero::before { content:''; position:absolute; inset:0; background:rgba(14,6,28,.55); pointer-events:none; }
+  .ia-hero > * { position:relative; }
+  .ia-hero-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:80rem; margin:0 auto; }
+  .ia-hero-nav { display:flex; flex-wrap:wrap; gap:4px 24px; justify-content:center; margin:30px auto 0; max-width:80rem; }
+  .ia-hero-nav .nav-pill { color:#fff; background:transparent; border-radius:0; padding:6px 2px; font-size:1.05rem; font-weight:400; border-bottom:2px solid transparent; }
+  .ia-hero-nav .nav-pill:hover { background:transparent; border-bottom-color:rgba(255,255,255,.6); }
+  .ia-hero-nav .nav-pill.active { background:transparent; color:#fff; border-bottom-color:var(--ia-amber); }
+  .ia-hero-body { text-align:center; max-width:64rem; margin:0 auto; }
+  .ia-hero h1 { font-weight:400; font-size:clamp(2.4rem,6vw,4.6rem); line-height:1.1; margin:72px auto 0; letter-spacing:-.01em; color:#fff; }
+  .ia-hero hr { border:0; border-top:1px solid rgba(255,255,255,.7); max-width:55rem; margin:34px auto; }
+  .ia-hero .ia-sub { font-family:var(--ia-font-serif); font-size:clamp(1.2rem,2.4vw,1.7rem); max-width:52rem; margin:0 auto 30px; line-height:1.5; }
+  .ia-hero a:focus-visible, .ia-footer a:focus-visible { outline:3px solid var(--ia-amber); outline-offset:3px; }
+  .ia-btn-amber, .ia-btn-white, .ia-btn-line { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:12px 22px; border-radius:8px; font-family:var(--ia-font-heading); font-weight:700; font-size:1rem; text-decoration:none; transition:background-color .15s ease; }
+  .ia-btn-amber { background:var(--ia-amber); color:#2A1640; }
+  .ia-btn-amber:hover { background:#E3A21C; }
+  .ia-btn-white { background:#fff; color:var(--ia-deep); }
+  .ia-btn-white:hover { background:#EEE8F5; }
+  .ia-btn-line { border:1.5px solid #fff; color:#fff; }
+  .ia-btn-line:hover { background:rgba(255,255,255,.14); }
+  .ia-band { padding:5rem 1.25rem; }
+  .ia-in { max-width:80rem; margin:0 auto; }
+  .ia-band-white { background:#fff; }
+  .ia-band-mist { background:var(--ia-mist2); }
+  .ia-band-deep { background:var(--ia-deep); color:#fff; }
+  .ia-band-purple { background:var(--ia-purple); color:#fff; }
+  h2.ia-title-rule { border:0; padding:0; font-weight:400; font-size:clamp(1.8rem,3.6vw,2.6rem); line-height:1.15; letter-spacing:-.01em; color:var(--ia-deep); }
+  .ia-eyebrow { text-transform:none; letter-spacing:0; font-size:1rem; font-weight:600; }
+  .ia-on-dark h2.ia-title-rule, .ia-on-dark p, .ia-on-dark .ia-eyebrow { color:#fff; }
+  .ia-serif-lead { font-family:var(--ia-font-serif); font-size:1.25rem; line-height:1.65; max-width:56rem; }
+  .ia-statement { font-family:var(--ia-font-serif); font-weight:600; font-size:clamp(1.5rem,3.2vw,2.4rem); line-height:1.5; max-width:62rem; margin:0 0 28px; color:#fff; }
+  .ia-footer { background:#2B1646; color:#fff; padding:56px 20px; }
+  .ia-footer p, .ia-footer div { color:#fff; }
+  .ia-footer .ia-fine { opacity:.9; }
+  .ia-band a:focus-visible { outline-color:var(--ia-deep); }
+  .ia-band-deep a:focus-visible, .ia-band-purple a:focus-visible { outline-color:var(--ia-amber); }
+  @media (max-width:760px) {
+    .ia-band { padding:3.25rem 1rem; }
+    .ia-hero h1 { margin-top:44px; }
+    .ia-hero-nav { flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start; gap:4px 20px; }
+    .ia-hero-nav .nav-pill { white-space:nowrap; }
+    .ia-brand-sub { display:none; }
+    .ia-hero-bar .ia-btn-white { padding:10px 14px; font-size:.95rem; }
+  }
 </style>
 </head>
 <body class="antialiased selection:bg-[#F3EFF7] selection:text-[#4E2C6B]">
@@ -236,64 +283,51 @@
   </div>
 </div>
 
-<!-- Sticky Frosted Editorial Header -->
-<header class="lg:sticky lg:top-0 z-40 bg-white/95 backdrop-blur border-b border-[#C6CCD4]">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col 2xl:flex-row 2xl:items-center 2xl:justify-between gap-3">
-    <div class="flex items-center gap-3.5">
-      <div class="w-9 h-9 rounded-[10px] bg-[#643889] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0" aria-hidden="true">IA</div>
+<!-- Hero header -->
+<header class="ia-hero" role="banner">
+  <div class="ia-hero-bar">
+    <div class="flex items-center gap-3.5 text-left">
+      <div class="w-10 h-10 rounded-[10px] bg-[#643889] text-white flex items-center justify-center font-extrabold text-sm tracking-tight shrink-0" aria-hidden="true">IA</div>
       <div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="ia-wordmark text-base sm:text-lg text-[#1F2328] tracking-tight">Inquisitive Access</span>
-          <span class="hidden sm:inline text-sm font-semibold text-[#4B515A]">Strategy &amp; Systems</span>
-        </div>
-        <p class="text-sm text-[#4B515A]">Pathways Map Build 2.0 &bull; Project, Product &amp; Validation Hub</p>
+        <div class="ia-wordmark text-lg tracking-tight">Inquisitive Access</div>
+        <div class="ia-brand-sub text-sm opacity-90">Pathways Map Build 2.0 &bull; Project, Product &amp; Validation Hub</div>
       </div>
     </div>
-    <nav aria-label="Primary sections" class="nav-scroll flex flex-nowrap lg:flex-wrap items-center gap-1.5 overflow-x-auto lg:overflow-visible -mx-4 px-4 lg:mx-0 lg:px-0 pb-1 lg:pb-0">
-      <a href="#overview" aria-current="location" class="nav-pill active px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">What it is</a>
-      <a href="#get-involved" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Get involved</a>
-      <a href="#interactive-hub" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Maps &amp; videos</a>
-      <a href="#documents" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Documents</a>
-      <a href="#funding" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Support the work</a>
-      <a href="#layers" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">How it works</a>
-      <a href="#validation" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">How we check it</a>
-      <a href="#walkthrough" class="nav-pill px-3 py-2 rounded-full whitespace-nowrap text-sm font-semibold text-[#1F2328] hover:bg-[#EEF0F3] transition">Try a session</a>
-    </nav>
+    <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-white">Open the interest form <span class="sr-only">(opens in a new tab)</span></a>
+  </div>
+  <nav aria-label="Primary sections" class="nav-scroll ia-hero-nav">
+      <a href="#overview" aria-current="location" class="nav-pill active">What it is</a>
+      <a href="#get-involved" class="nav-pill">Get involved</a>
+      <a href="#interactive-hub" class="nav-pill">Maps &amp; videos</a>
+      <a href="#documents" class="nav-pill">Documents</a>
+      <a href="#funding" class="nav-pill">Support the work</a>
+      <a href="#layers" class="nav-pill">How it works</a>
+      <a href="#validation" class="nav-pill">How we check it</a>
+      <a href="#walkthrough" class="nav-pill">Try a session</a>
+      <a href="#legal" class="nav-pill">Legal</a>
+  </nav>
+  <div class="ia-hero-body">
+    <h1 id="overview-heading">Pathways Map Build 2.0</h1>
+    <hr>
+    <p class="ia-sub">Families should not have to serve as the connective tissue between public systems.</p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-amber">Open the Project Interest Form <span class="sr-only">(opens in a new tab)</span></a>
+      <a href="#interactive-hub" class="ia-btn-line">See the maps and videos</a>
+    </div>
   </div>
 </header>
 
-<main id="main-content" tabindex="-1" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+<main id="main-content" tabindex="-1">
 
   <!-- SECTION 01: EXECUTIVE OVERVIEW & 4-PERSONA TAILORED ROLE GUIDE -->
-  <section id="overview" aria-labelledby="overview-heading" class="ia-card p-6 sm:p-10 scroll-mt-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <div class="lg:col-span-7 space-y-5">
-        <div class="ia-eyebrow">01 &middot; Access Built In, Curiosity Honored</div>
-        <h1 id="overview-heading" class="text-3xl sm:text-4xl font-extrabold text-[#1F2328] tracking-tight leading-tight ia-title-rule">
-          Pathways Map Build 2.0: Project, Product &amp; Validation Hub
-        </h1>
-        <p class="text-lg font-semibold text-[#4E2C6B]">
-          For funders, partners, policy leads and rights holders. Choose your role below to see what matters to you, or open the interest form now.
-        </p>
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-primary px-5 py-3 text-sm inline-flex items-center gap-2">
-            <span>Open the Project Interest Form <span class="sr-only">(opens in a new tab)</span></span>
-            <span aria-hidden="true">&#8599;</span>
-          </a>
-          <a href="#interactive-hub" class="ia-btn-secondary px-5 py-3 text-sm inline-flex items-center gap-2 border border-[#B0B7C3]">
-            <span>See the maps and videos</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-        </div>
-        <p class="text-base text-[#1F2328]">
-          Families should not have to serve as the connective tissue between public systems. Minnesota&rsquo;s child-serving systems organize authority vertically inside individual agencies, while children, youth, and caregivers cross those boundaries every day.
-        </p>
-        <p class="text-base text-[#1F2328]">
+  <section id="overview" aria-label="What it is" class="scroll-mt-24">
+    <div class="ia-band ia-band-deep">
+      <div class="ia-in">
+        <h2 class="ia-statement">Minnesota&rsquo;s child-serving systems organize authority vertically inside individual agencies, while children, youth, and caregivers cross those boundaries every day.</h2>
+        <p class="ia-serif-lead">
           <strong>The Pathways Map (Build 2.0)</strong> brings together <strong>just over 3,000 elements and roughly 4,500 connections</strong> across 13+ system domains from preliminary, AI-assisted coding of publicly available official government sources—using <strong>zero individual-level data</strong>. <strong>Phase 1</strong> serves as a standalone Minimum Viable Benefit that validates three core focal areas with human reviewers, disabled testers, and lived-experience co-designers before broader reliance.
         </p>
-
-
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2" role="list" aria-label="Key project scope figures">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-10" role="list" aria-label="Key project scope figures">
           <div class="bg-[#EEF0F3] rounded-[10px] p-3.5" role="listitem">
             <div class="text-xl font-extrabold text-[#643889] ia-heading">3,000+</div>
             <div class="text-sm font-bold text-[#1F2328]">Elements</div>
@@ -316,17 +350,23 @@
           </div>
         </div>
       </div>
-
-      <!-- 4-Persona Tailored Role Guide -->
-      <div class="lg:col-span-5 space-y-4">
-        <div id="role-guide-label" class="ia-eyebrow">Tailored Role Guide &bull; Choose Your Path</div>
-        <div class="grid grid-cols-2 gap-2" role="tablist" aria-labelledby="role-guide-label">
-          <button type="button" role="tab" id="tab-aud-funders" aria-selected="true" aria-controls="audience-card" tabindex="0" data-aud="funders" class="audience-btn py-2.5 px-3 rounded-[10px] border border-[#643889] text-sm font-bold transition">Funders &amp; Sponsors</button>
-          <button type="button" role="tab" id="tab-aud-partners" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="partners" class="audience-btn py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Partners &amp; Researchers</button>
-          <button type="button" role="tab" id="tab-aud-policy" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="policy" class="audience-btn py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Policy Leads</button>
-          <button type="button" role="tab" id="tab-aud-codesign" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="codesign" class="audience-btn py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Rights Holders</button>
+    </div>
+    <div class="ia-band ia-band-white">
+      <div class="ia-in max-w-4xl space-y-6">
+        <div class="text-center space-y-2">
+          <h2 id="role-guide-label" class="ia-title-rule">Choose your path</h2>
+          <p class="text-base text-[#1F2328]">For funders, partners, policy leads, and families, youth and community members. Pick your role to see what matters to you.</p>
+        </div>
+        <hr class="border-0 border-t-2 border-[#643889]">
+        <div class="space-y-4">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-labelledby="role-guide-label">
+          <button type="button" role="tab" id="tab-aud-funders" aria-selected="true" aria-controls="audience-card" tabindex="0" data-aud="funders" class="audience-btn text-center py-2.5 px-3 rounded-[10px] border border-[#643889] text-sm font-bold transition">Funders &amp; Sponsors</button>
+          <button type="button" role="tab" id="tab-aud-partners" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="partners" class="audience-btn text-center py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Partners &amp; Researchers</button>
+          <button type="button" role="tab" id="tab-aud-policy" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="policy" class="audience-btn text-center py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Policy Leads</button>
+          <button type="button" role="tab" id="tab-aud-codesign" aria-selected="false" aria-controls="audience-card" tabindex="-1" data-aud="codesign" class="audience-btn text-center py-2.5 px-3 rounded-[10px] border border-[#C6CCD4] bg-white text-sm font-bold text-[#1F2328] hover:bg-[#EEF0F3] transition">Families, Youth &amp; Community</button>
         </div>
 
+        
         <div id="audience-card" role="tabpanel" aria-labelledby="tab-aud-funders" aria-live="polite" class="ia-callout space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#D8D0E2] pb-2.5">
             <h2 id="aud-title" class="text-lg font-bold text-[#1F2328]">For Funders, Philanthropy &amp; Civic Sponsors</h2>
@@ -347,11 +387,12 @@
             </button>
           </div>
         </div>
+        </div>
       </div>
     </div>
-
-    <div class="mt-8 space-y-3">
-      <h2 class="text-lg font-bold text-[#1F2328]">Core Working Concepts</h2>
+    <div class="ia-band ia-band-mist">
+      <div class="ia-in space-y-4">
+      <h2 class="ia-title-rule">Core Working Concepts</h2>
       <p class="text-base text-[#4B515A]">Concepts this project defines. Select one to read what it means.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-start">
         <details class="group open:col-span-full bg-white rounded-[10px] border border-[#C6CCD4]">
@@ -424,12 +465,13 @@
         </details>
       </div>
     </div>
+    </div>
   </section>
 
   <!-- SECTION 02: GET INVOLVED (PROJECT INTEREST FORM) -->
-  <section id="get-involved" aria-labelledby="involved-heading" class="space-y-6 scroll-mt-24">
+  <section id="get-involved" aria-labelledby="involved-heading" class="ia-band ia-band-mist scroll-mt-24"><div class="ia-in space-y-6">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">02 &middot; Get Involved</div>
+      <div class="ia-eyebrow">Get Involved</div>
       <h2 id="involved-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Tell Us How You Want to Take Part
       </h2>
@@ -444,24 +486,24 @@
             <li class="flex items-start gap-2.5"><span class="font-bold text-[#643889]" aria-hidden="true">&bull;</span><span><strong>Funders &amp; Civic Sponsors:</strong> Explore modular support for Phase 1 validation, capacity, or presentation work.</span></li>
             <li class="flex items-start gap-2.5"><span class="font-bold text-[#643889]" aria-hidden="true">&bull;</span><span><strong>Research, CS/NLP &amp; Finance Collaborators:</strong> Partner on reliability coding, evaluation/IRB design, or fiscal review.</span></li>
             <li class="flex items-start gap-2.5"><span class="font-bold text-[#643889]" aria-hidden="true">&bull;</span><span><strong>Policy Leads &amp; Agency Staff:</strong> Volunteer for Round 1 Intended-layer usability walkthroughs.</span></li>
-            <li class="flex items-start gap-2.5"><span class="font-bold text-[#643889]" aria-hidden="true">&bull;</span><span><strong>Rights Holders &amp; Tribal Nations:</strong> Shape usability criteria, Phase 2 co-design, or sovereign engagement.</span></li>
+            <li class="flex items-start gap-2.5"><span class="font-bold text-[#643889]" aria-hidden="true">&bull;</span><span><strong>Families, Youth &amp; Community, and Tribal Nations:</strong> Shape usability criteria and Phase 2 co-design. Tribal Nations are engaged government to government.</span></li>
           </ul>
           <div class="ia-callout text-sm text-[#1F2328]">
-            <strong>Privacy Guardrail:</strong> The interest form collects contact and role preferences only. Do not enter protected health information (PHI).
+            <strong>Privacy Guardrail:</strong> The interest form asks for your email and name, and optional details about your role, region, interests and accessibility preferences. Do not enter protected health information (PHI) or anything about a child, family or individual case.
           </div>
           <div class="pt-1">
-            <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-primary w-full py-3.5 px-5 text-base inline-flex items-center justify-center gap-2">
+            <a href="https://forms.gle/WS2HsT6BGMnAhFCm8" target="_blank" rel="noopener noreferrer" class="ia-btn-amber w-full text-base">
               <span>Open Interest Form (Google Forms) <span class="sr-only">(opens in a new tab)</span></span>
               <span aria-hidden="true">&#8599;</span>
             </a>
           </div>
         </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 03: INTERACTIVE KUMU MAPS & VIDEOS -->
-  <section id="interactive-hub" aria-labelledby="hub-heading" class="space-y-8 scroll-mt-24">
+  <section id="interactive-hub" aria-labelledby="hub-heading" class="ia-band ia-band-white scroll-mt-24"><div class="ia-in space-y-8">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">03 &middot; Maps &amp; Videos</div>
+      <div class="ia-eyebrow">Maps &amp; Videos</div>
       <h2 id="hub-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Explore the Prototype Maps &amp; Watch the Briefings
       </h2>
@@ -515,7 +557,7 @@
         </div>
 
         <p class="text-sm text-[#4B515A]">
-          <strong>Accessibility Note for Map Canvas:</strong> Interactive network canvases rely on pointer pan-and-zoom gestures. If you navigate primarily by keyboard or screen reader, you can explore the plain-language summaries and structured tables in Sections 05&ndash;08 below or request an alternative format via the Interest Form.
+          <strong>Accessibility Note for Map Canvas:</strong> Interactive network canvases rely on pointer pan-and-zoom gestures. If you navigate primarily by keyboard or screen reader, you can explore the plain-language summaries and structured tables in the sections below or request an alternative format via the Interest Form.
         </p>
 
         <div id="kumu-frame-container" class="hidden rounded-[10px] overflow-hidden border border-[#C6CCD4] bg-[#EEF0F3]">
@@ -550,7 +592,7 @@
             </p>
 
             <div class="rounded-[10px] overflow-hidden border border-[#C6CCD4] bg-[#1F2328] aspect-video">
-              <iframe id="youtube-iframe" src="https://www.youtube.com/embed/48_GHh1Xm08" title="Video 1: Pathways Mapping Project Overview" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <iframe id="youtube-iframe" src="https://www.youtube-nocookie.com/embed/48_GHh1Xm08" title="Video 1: Pathways Mapping Project Overview" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
             <p class="text-sm text-[#4B515A]">If the video does not appear, use the YouTube links below. Some work and school networks block it.</p>
           </div>
@@ -566,12 +608,12 @@
       </div>
 
     </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 04: DOCUMENT HUB (LIBRARY + AI DOCUMENT CHAT) -->
-  <section id="documents" aria-labelledby="documents-heading" class="space-y-6 scroll-mt-24">
-    <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">04 &middot; Document Hub</div>
+  <section id="documents" aria-labelledby="documents-heading" class="ia-band ia-band-purple scroll-mt-24"><div class="ia-in space-y-6">
+    <div class="max-w-4xl space-y-2 ia-on-dark">
+      <div class="ia-eyebrow">Document Hub</div>
       <h2 id="documents-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Read the Working Drafts &amp; Ask Questions About Them
       </h2>
@@ -645,12 +687,12 @@
           </a>
         </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 05: STAGED INVESTMENT, OPEN-CORE STEWARDSHIP & PARTNERSHIP ASKS -->
-  <section id="funding" aria-labelledby="funding-heading" class="space-y-6 scroll-mt-24">
+  <section id="funding" aria-labelledby="funding-heading" class="ia-band ia-band-mist scroll-mt-24"><div class="ia-in space-y-6">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">05 &middot; Investment, Open-Core Stewardship &amp; Collaboration</div>
+      <div class="ia-eyebrow">Investment, Open-Core Stewardship &amp; Collaboration</div>
       <h2 id="funding-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Staged Funding Packages, Open-Core Continuity &amp; Partnership Asks
       </h2>
@@ -769,7 +811,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#C6CCD4] pb-3">
           <div>
             <div class="ia-eyebrow">Ecosystem &amp; Visual Architecture</div>
-            <h3 class="text-lg font-bold text-[#1F2328] mt-1">Rights-Holder &amp; Partner Landscape</h3>
+            <h3 class="text-lg font-bold text-[#1F2328] mt-1">Families, Community &amp; Partner Landscape</h3>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-[#F3EFF7] text-[#643889] text-sm font-bold">Miro Workspace</span>
         </div>
@@ -779,8 +821,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div class="p-3.5 rounded-[10px] bg-[#F3EFF7] border border-[#D8D0E2]">
-            <div class="font-bold text-[#4E2C6B]">Rights Holders &amp; Co-Designers</div>
-            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">MN children, youth &amp; families, disabled rights holders shaping access, 11 sovereign Tribal Nations, and community practitioners.</p>
+            <div class="font-bold text-[#4E2C6B]">Families, Youth &amp; Community</div>
+            <p class="text-[#1F2328] mt-1 text-sm sm:text-sm">MN children, youth &amp; families, disabled community members shaping access, 11 sovereign Tribal Nations, and community practitioners.</p>
           </div>
           <div class="p-3.5 rounded-[10px] bg-[#EEF0F3]">
             <div class="font-bold text-[#1F2328]">System &amp; Agency Leaders</div>
@@ -806,12 +848,12 @@
         </a>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 06: THREE POLICY LAYERS, FOCAL AREAS & 6-PHASE ROADMAP -->
-  <section id="layers" aria-labelledby="layers-heading" class="space-y-6 scroll-mt-24">
+  <section id="layers" aria-labelledby="layers-heading" class="ia-band ia-band-white scroll-mt-24"><div class="ia-in space-y-6">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">06 &middot; Architecture, Scope &amp; Staged Trajectory</div>
+      <div class="ia-eyebrow">Architecture, Scope &amp; Staged Trajectory</div>
       <h2 id="layers-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Three Policy Layers, Three Focal Areas &amp; the Six-Phase Roadmap
       </h2>
@@ -950,12 +992,12 @@
         </div>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 07: VALIDATION LOGIC MODEL, METHODS A-E & GAO ALIGNMENT -->
-  <section id="validation" aria-labelledby="validation-heading" class="space-y-6 scroll-mt-24">
+  <section id="validation" aria-labelledby="validation-heading" class="ia-band ia-band-mist scroll-mt-24"><div class="ia-in space-y-6">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">07 &middot; Formative Evaluation Design &amp; GAO Matrix Alignment</div>
+      <div class="ia-eyebrow">Formative Evaluation Design &amp; GAO Matrix Alignment</div>
       <h2 id="validation-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Validation Logic Model, Methods A&ndash;E &amp; Tiered Questions
       </h2>
@@ -1098,12 +1140,12 @@
         </p>
       </div>
     </div>
-  </section>
+  </div></section>
 
   <!-- SECTION 08: METHOD A WALKTHROUGH & CRPD ART. 2 ACCESS SIMULATOR -->
-  <section id="walkthrough" aria-labelledby="walkthrough-heading" class="space-y-6 scroll-mt-24">
+  <section id="walkthrough" aria-labelledby="walkthrough-heading" class="ia-band ia-band-white scroll-mt-24"><div class="ia-in space-y-6">
     <div class="max-w-4xl space-y-2">
-      <div class="ia-eyebrow">08 &middot; Interactive Session Preview</div>
+      <div class="ia-eyebrow">Interactive Session Preview</div>
       <h2 id="walkthrough-heading" class="text-2xl sm:text-3xl font-bold text-[#1F2328] ia-title-rule">
         Method A Walkthrough &amp; CRPD Article 2 Access Simulator
       </h2>
@@ -1174,25 +1216,35 @@
         </div>
       </div>
     </div>
-  </section>
+  </div></section>
+
+  <section id="legal" aria-labelledby="legal-heading" class="ia-band ia-band-mist scroll-mt-24"><div class="ia-in max-w-4xl space-y-8">
+    <h2 id="legal-heading" class="ia-title-rule">Privacy, terms and copyright</h2>
+    <div id="privacy" class="space-y-3 scroll-mt-24">
+      <h3 class="text-xl font-bold text-[#3B1F57]">Privacy</h3>
+      <p class="text-base text-[#1F2328]">This site has no sign-in, runs no analytics, and sets no cookies of its own. When you open the page, your browser loads fonts from Google Fonts, a chart script from jsDelivr, and the video player from YouTube, so those services can see your internet address and that you opened this page. The Kumu map loads only after you choose &ldquo;Show the map here&rdquo;. Links to Google Drive, NotebookLM, Miro, YouTube and Kumu take you to those services, which have their own privacy terms.</p>
+      <p class="text-base text-[#1F2328]">The Project Interest Form is a Google Form. It collects what you type or choose in it: your email and full name; pronouns, identities or anything else that helps make the work equitable and accessible; your sector or setting; how you heard about the project; the parts of the project you want to follow; how you want to take part; your region or county focus; the formats you find most helpful; your communication and accessibility preferences; and any comments. Inquisitive Access uses your answers to send the updates you ask for, respond to you, and make the project&rsquo;s work more accessible. Do not enter protected health information or anything about a child, family or individual case. To see the information you sent, or to have it removed, send a request through the interest form.</p>
+    </div>
+    <div id="terms" class="space-y-3 scroll-mt-24">
+      <h3 class="text-xl font-bold text-[#3B1F57]">Terms and disclaimer</h3>
+      <p class="text-base text-[#1F2328]">This is a non-final working draft. The maps, summaries and documents here are preliminary. They were built from public sources with AI-assisted coding and are not yet validated by people. They are not verified fact and not legal advice. This hub is independent. It is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Links to other sites are provided for convenience; Inquisitive Access does not control them.</p>
+    </div>
+    <div id="copyright" class="space-y-3 scroll-mt-24">
+      <h3 class="text-xl font-bold text-[#3B1F57]">Copyright</h3>
+      <p class="text-base text-[#1F2328]">&copy; 2026 Inquisitive Access. All rights reserved unless a page or file says otherwise. Statutes, rules and other public records cited here remain public records.</p>
+    </div>
+  </div></section>
 
 </main>
 
-<footer class="mt-16 border-t border-[#C6CCD4] bg-[#EEF0F3] py-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3 text-sm text-[#1F2328]">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-      <div>
-        <p class="font-bold">Inquisitive Access &bull; Strategy &amp; Systems &bull; Access built in, curiosity honored.</p>
-        <p class="text-[#4B515A] mt-0.5">Katharine Alsop &bull; Founder &amp; Consultant, Inquisitive Access &bull; MNLEND Alum &bull; MA Student in Evaluation Studies, University of Minnesota</p>
-      </div>
-      <div class="text-[#4B515A] font-semibold shrink-0">
-        WCAG 2.1 AA (MN Digital Accessibility Standard v4)
-      </div>
-    </div>
-    <p class="text-sm text-[#4B515A] border-t border-[#D8DCE3] pt-3">
-      <strong>Working-Draft &amp; Positionality Notice:</strong> Non-final working draft hub. Katharine Alsop also serves as Children&rsquo;s Mental Health Innovation Consultant at the Minnesota Department of Children, Youth, and Families (DCYF) and completes graduate study at the University of Minnesota (Certificate in Disability Policy &amp; Services; Minor in Integrative Leadership). </p>
-    <p class="text-sm text-[#4B515A] pt-1">Affiliations are shared for transparency; this independent hub is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Approved AI tools supported drafting and organization as a documented executive-function accessibility accommodation; all analytical decisions and source checks are human-verified.
-    </p>
+<footer class="ia-footer">
+  <div class="max-w-4xl mx-auto space-y-4 text-center">
+    <p class="ia-wordmark text-2xl" style="font-family:var(--ia-font-serif);font-weight:500">Access built in, curiosity honored.</p>
+    <p class="flex flex-wrap justify-center gap-x-7 gap-y-1 text-lg" style="font-family:var(--ia-font-serif)"><a class="underline min-h-[44px] inline-flex items-center" href="#privacy">Privacy</a><a class="underline min-h-[44px] inline-flex items-center" href="#terms">Terms and disclaimer</a><a class="underline min-h-[44px] inline-flex items-center" href="#copyright">Copyright</a></p>
+    <p class="text-sm ia-fine">Inquisitive Access &bull; Strategy &amp; Systems &bull; Katharine Alsop &bull; Founder &amp; Consultant, Inquisitive Access &bull; MNLEND Alum &bull; MA Student in Evaluation Studies, University of Minnesota</p>
+    <p class="text-sm ia-fine">WCAG 2.1 AA (MN Digital Accessibility Standard v4)</p>
+    <p class="text-sm ia-fine text-left"><strong>Working-Draft &amp; Positionality Notice:</strong> Non-final working draft hub. Katharine Alsop also serves as Children&rsquo;s Mental Health Innovation Consultant at the Minnesota Department of Children, Youth, and Families (DCYF) and completes graduate study at the University of Minnesota (Certificate in Disability Policy &amp; Services; Minor in Integrative Leadership).
+    Affiliations are shared for transparency; this independent hub is not an official statement or adopted position of DCYF, another state agency, the State of Minnesota, or the University of Minnesota. Approved AI tools supported drafting and organization as a documented executive-function accessibility accommodation; all analytical decisions and source checks are human-verified.</p>
   </div>
 </footer>
 
@@ -1362,13 +1414,13 @@
       action: ''
     },
     codesign: {
-      title: 'For Rights Holders, Co-Designers & Tribal Nations',
+      title: 'For Families, Youth, Community & Tribal Nations',
       tag: 'Sovereignty & Co-Design',
-      summary: 'Minnesota children, youth, families, disabled co-designers, and the 11 sovereign Tribal Nations are rights holders whose standing is never replaced by organizational partnerships.',
+      summary: 'Minnesota children, youth, families, disabled co-designers, and the 11 sovereign Tribal Nations hold standing in this work that is never replaced by organizational partnerships.',
       bullets: [
         '<strong>Transparent influence (U4):</strong> Decision trails document whether each usability proposal was adopted, deferred, or declined, with reasons.',
         '<strong>Tribal sovereignty respected:</strong> Participation is never presumed; any Tribal mapping is Nation-specific under CARE principles and Nation-set governance.',
-        '<strong>Collective access:</strong> Disabled rights holders help shape usability criteria and Phase 2 Ideal/Actual benchmarks from the outset.'
+        '<strong>Collective access:</strong> Disabled community members help shape usability criteria and Phase 2 Ideal/Actual benchmarks from the outset.'
       ],
       jumpText: 'See Layer & Co-Design Roadmap',
       target: '#layers',
@@ -1518,12 +1570,12 @@
   /* 6. Video Tabs & NotebookLM Prompt Copy */
   const videoInfo = {
     vid1: {
-      embed: 'https://www.youtube.com/embed/48_GHh1Xm08',
+      embed: 'https://www.youtube-nocookie.com/embed/48_GHh1Xm08',
       title: 'Video 1: Pathways Mapping Project Overview',
       desc: 'Watch Video 1 for an introduction to the Pathways Mapping initiative, why cross-system mapping matters for Minnesota children and families, and how phased validation is organized.'
     },
     vid2: {
-      embed: 'https://www.youtube.com/embed/Qe0TtvHglIs',
+      embed: 'https://www.youtube-nocookie.com/embed/Qe0TtvHglIs',
       title: 'Video 2: Pathways Map Orientation Walkthrough',
       desc: 'Watch Video 2 for a guided walkthrough of how the map elements and connections are structured and how reviewers navigate the prototype.'
     }
